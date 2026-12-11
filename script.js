@@ -89,13 +89,14 @@ input.addEventListener('input', () => {
 input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { closePanel(); const a = document.getElementById('amount'); a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); } });
 
 // ===== Navigation =====
-const PAGES = ['home', 'inbox', 'transactions', 'profile', 'qr'];
+const PAGES = ['home', 'inbox', 'transactions', 'profile', 'qr', 'gload', 'mobile'];
 const ICONS = {
   home: ['assets/nav-home-off.png', 'assets/nav-home.png'],
   inbox: ['assets/nav-inbox.png', 'assets/nav-inbox-on.png'],
   transactions: ['assets/nav-trans.png', 'assets/nav-trans-on.png'],
   profile: ['assets/nav-profile.png', 'assets/nav-profile-on.png']
 };
+const SUBNAV = { gload: 'home', mobile: 'home' };
 const bottomNav = document.getElementById('bottomNav');
 const toastEl = document.getElementById('toast');
 let toastT = 0;
@@ -104,7 +105,7 @@ function showPage(name, push) {
   PAGES.forEach(p => document.getElementById('p-' + p).classList.toggle('on', p === name));
   bottomNav.querySelectorAll('.nav[data-go]').forEach(n => {
     const g = n.dataset.go;
-    const on = g === name; n.classList.toggle('active', on);
+    const on = g === name || SUBNAV[name] === g; n.classList.toggle('active', on);
     if (!ICONS[g]) return;
     n.querySelector('img').src = ICONS[g][on ? 1 : 0];
   });
@@ -122,7 +123,7 @@ showPage(location.hash.slice(1) || 'home', false);
 
 
 // ===== Ripple =====
-const RIP_SEL = '.action,.cash,.help,.chip,.mail,.tx,.mi,.pbtn,.viewall,.svc,.qbtn,.qtab';
+const RIP_SEL = '.action,.cash,.help,.chip,.mail,.tx,.mi,.pbtn,.viewall,.svc,.qbtn,.qtab,.gcat,.telco,.tcard,.gcard';
 document.addEventListener('pointerdown', (e) => {
   if (e.button > 0 || !e.isPrimary) return;
   const t = e.target.closest(RIP_SEL); if (!t) return;
@@ -142,7 +143,7 @@ function toast(msg) {
   toastEl.textContent = msg; toastEl.classList.add('on');
   clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 1600);
 }
-document.querySelectorAll('.action').forEach(a => a.addEventListener('click', () => toast(a.querySelector('span').textContent + ' \u2014 coming soon')));
+document.querySelectorAll('.action').forEach(a => a.addEventListener('click', () => { const t = a.querySelector('span').textContent.trim(); if (t === 'Load') { showPage('gload'); return; } toast(t + ' \u2014 coming soon'); }));
 document.querySelector('.cash').addEventListener('click', () => toast('Cash In \u2014 coming soon'));
 document.querySelector('.help').addEventListener('click', () => toast('Help Center \u2014 coming soon'));
 document.querySelectorAll('.mi').forEach(m => m.addEventListener('click', () => toast(m.querySelector('span').textContent + ' \u2014 coming soon')));
@@ -170,7 +171,7 @@ function closeSheet() { sheetBack.classList.remove('on'); setTimeout(() => { she
 document.getElementById('sheetClose').addEventListener('click', closeSheet);
 sheetBack.addEventListener('click', (e) => { if (e.target === sheetBack) closeSheet(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheetBack.hidden) closeSheet(); });
-document.querySelectorAll('.svc').forEach(s => s.addEventListener('click', () => { closeSheet(); toast(s.dataset.s + ' \u2014 coming soon'); }));
+document.querySelectorAll('.svc').forEach(s => s.addEventListener('click', () => { closeSheet(); if (s.dataset.s === 'Load') { showPage('gload'); return; } toast(s.dataset.s + ' \u2014 coming soon'); }));
 
 // ===== Banner carousel (crossfade + swipe + auto) =====
 const SLIDES = [
@@ -241,3 +242,8 @@ function drawQR() {
   }
   finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
 }
+
+// ===== GLoad / Mobile screens =====
+document.querySelectorAll('.barback').forEach(b => b.addEventListener('click', () => showPage(b.dataset.back)));
+document.querySelectorAll('.gcat[data-goto]').forEach(t => t.addEventListener('click', () => showPage(t.dataset.goto)));
+document.querySelectorAll('.gcat[data-s],.telco[data-s],.tcard[data-s],.gcard,.pill').forEach(el => el.addEventListener('click', () => { const label = el.dataset.s || (el.querySelector('b') && el.querySelector('b').textContent) || el.textContent.trim(); toast(label + ' \u2014 coming soon'); }));
