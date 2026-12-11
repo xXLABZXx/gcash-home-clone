@@ -64,11 +64,10 @@
   <button class="qtab" data-q="gen">Generate QR Code</button>
 </div>
 <div class="qbody">
-  <div class="qcard" id="qScan">
-    <img src="assets/qr.png" alt="QR" draggable="false">
-    <b>Scan to pay</b>
-    <p>Point your camera at any GCash QR code</p>
-    <button class="qbtn" id="qGo">Open Camera</button>
+  <div class="qcard qcam" id="qScan">
+    <div class="camview"><div class="camframe"></div><span class="camhint">Point at a GCash QR code</span></div>
+    <button class="qbtn" id="qGo">Simulate Scan</button>
+    <div class="alirow"><span>Pay abroad with</span><b>Alipay+</b><span class="flags"><i class="fl jp"></i><i class="fl kr"></i><i class="fl my"></i><i class="fl th"></i><i class="fl sg"></i></span></div>
   </div>
   <div class="qcard hidden" id="qGen">
     <canvas id="qCanvas" width="240" height="240"></canvas>
@@ -114,7 +113,7 @@
     <button class="pill">Mag-Load na!</button>
     <div class="pphone"><span class="tag">Saya All Games 109</span><span class="free">8GB Data</span><span class="free">10GB Data</span><span class="og">Only on GCash</span></div>
   </div>
-  <div class="crow"><span>Select Country</span><div class="cflag"></div><b>Philippines</b><svg class="chev"> viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></svg></div>
+  <div class="crow"><span>Select Country</span><div class="cflag"></div><b>Philippines</b><svg class="chev" viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div>
   <div class="gheads"><b>Select Telco</b></div>
   <div class="tgrid">
     <div class="telco" data-s="Globe"><div class="tlogo globe">G</div><span>Globe</span></div>
@@ -126,6 +125,109 @@
   </div>
 </div>
 </div>
+
+<div class="page plogin" id="p-login">
+<div class="lgwrap">
+  <img class="lglogo" src="assets/gcash.png" alt="GCash" draggable="false">
+  <div class="lgcard">
+    <div class="lgavatar">AG</div>
+    <b class="lgname">A&bull;&bull;&bull;&bull;&bull; I&bull;&bull;&bull; G&bull;&bull;&bull;&bull;&bull;</b>
+    <span class="lgnum">0963 070&bull;&bull;&bull;&bull;</span>
+    <button class="fpbtn" id="fpbtn" aria-label="Log in"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M24 11c7.2 0 13 5.8 13 13v7"/><path d="M24 17a7 7 0 0 1 7 7v9"/><path d="M24 24v11"/><path d="M11 24c0-7.2 5.8-13 13-13"/><path d="M17 31v-7a7 7 0 0 1 2.2-5.1"/><path d="M11 31v-7"/><path d="M35 36v-5"/><path d="M11 36v-2"/></svg></button>
+    <span class="lgfp">Log in</span>
+    <span class="lgalt">Can&rsquo;t log in?</span>
+  </div>
+</div>
+</div>
+
+<div class="page" id="p-send">
+<div class="bar"><button class="barback" data-back="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h1>Send Money</h1></div>
+<div class="sbody">
+  <div class="scard">
+    <div class="shead"><img src="assets/send.png" alt="" draggable="false"><div><b>Express Send</b><span>No fees, instant to any GCash account</span></div></div>
+    <label class="slabel" for="sPhone">Mobile number</label>
+    <div class="sfield"><span class="spfx">+63</span><input id="sPhone" inputmode="numeric" maxlength="10" placeholder="9&bull;&bull; &bull;&bull;&bull; &bull;&bull;&bull;&bull;"></div>
+    <label class="slabel" for="sAmt">Amount</label>
+    <div class="sfield big"><span class="spfx">&#8369;</span><input id="sAmt" inputmode="decimal" placeholder="0.00"></div>
+    <label class="slabel" for="sMsg">Message <em>optional</em></label>
+    <input class="smsg" id="sMsg" maxlength="60" placeholder="For merienda!">
+    <button class="sbtn" id="sNext">Next</button>
+  </div>
+  <p class="snote">Protected by GCash. Double-check the number before sending.</p>
+</div>
+</div>
+
+<div class="page" id="p-send2">
+<div class="bar"><button class="barback" data-back="send" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h1>Confirm</h1></div>
+<div class="sbody">
+  <div class="scard rec">
+    <div class="rrow top"><div class="ravatar">JU</div><div><b id="r2name">JU&bull;&bull;&bull;&bull; N. D.</b><span id="r2num">+63 9&bull;&bull; &bull;&bull;&bull; &bull;&bull;&bull;&bull;</span></div></div>
+    <div class="ramt"><span>Amount</span><b id="r2amt">&#8369; 0.00</b></div>
+    <div class="rline"><span>Total</span><b id="r2tot">&#8369; 0.00</b></div>
+    <div class="rline"><span>Reference no.</span><b id="r2ref">1234567890123</b></div>
+    <p class="rfoot">Go green! Every GCash transaction helps plant trees through GCash Forest.</p>
+    <button class="sbtn" id="sConfirm">Confirm Send</button>
+  </div>
+</div>
+</div>
+
+<div class="page" id="p-payonline">
+<div class="bar"><button class="barback" data-back="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h1>Pay Online</h1></div>
+<div class="sbody">
+  <div class="scard">
+    <div class="shop"><div class="shoplogo">GS</div><div><b>Gift Shop PH</b><span>Official store</span></div><span class="green">Verified merchant</span></div>
+    <div class="rline"><span>Item</span><b>Gift set bundle</b></div>
+    <div class="rline"><span>Order amount</span><b>&#8369; 5,000.00</b></div>
+    <div class="rline"><span>Convenience fee</span><b>&#8369; 0.00</b></div>
+    <div class="rline"><span>Discount</span><b class="green">-&#8369; 5.00</b></div>
+    <div class="rline tot"><span>Subtotal</span><b>&#8369; 4,995.00</b></div>
+    <button class="sbtn" id="poGo">Proceed to merchant</button>
+    <div class="rmeta"><span>Dec 11, 2026 08:03 PM</span><span>Reference no. 165A25912345</span></div>
+  </div>
+</div>
+</div>
+
+<div class="page" id="p-gloan">
+<div class="bar"><button class="barback" data-back="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h1>GLoan</h1></div>
+<div class="gloanbody">
+  <div class="glhero">
+    <span class="glab">You can borrow up to</span>
+    <b class="glavail">&#8369; 15,000.00</b>
+    <div class="glslider">
+      <input type="range" id="glRange" min="5000" max="15000" step="500" value="10000">
+      <b class="glamt" id="glAmt">&#8369; 10,000.00</b>
+    </div>
+    <button class="sbtn lite" id="glGo">Continue</button>
+  </div>
+  <div class="gheads"><b>Installment plans</b></div>
+  <div class="glplans" id="glPlans">
+    <div class="glplan on" data-n="3" data-r="1.19"><div><b>3 months</b><span>1.19% monthly add-on</span></div><b class="gmo"></b></div>
+    <div class="glplan" data-n="6" data-r="1.79"><div><b>6 months</b><span>1.79% monthly add-on</span></div><b class="gmo"></b></div>
+    <div class="glplan" data-n="9" data-r="1.95"><div><b>9 months</b><span>1.95% monthly add-on</span></div><b class="gmo"></b></div>
+    <div class="glplan" data-n="12" data-r="2.19"><div><b>12 months</b><span>2.19% monthly add-on</span></div><b class="gmo"></b></div>
+  </div>
+  <p class="snote">Approved loans are credited to your GCash wallet instantly.</p>
+</div>
+</div>
+
+<div class="page" id="p-ggives">
+<div class="bar"><button class="barback" data-back="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h1>GGives</h1></div>
+<div class="sbody">
+  <div class="scard">
+    <div class="ggpay"><span>Pay with</span><b>GGives</b></div>
+    <div class="ggamt"><span>Borrow amount</span><b>&#8369; 30,000.00</b></div>
+    <div class="glplans gg" id="ggPlans">
+      <div class="glplan on" data-n="12" data-r="3.49"><div><b>12 months</b><span>3.49% monthly add-on</span></div><b class="gmo"></b></div>
+      <div class="glplan" data-n="6" data-r="3.49"><div><b>6 months</b><span>3.49% monthly add-on</span></div><b class="gmo"></b></div>
+      <div class="glplan" data-n="3" data-r="6.57"><div><b>3 months</b><span>6.57% monthly add-on</span></div><b class="gmo"></b></div>
+    </div>
+    <label class="ggagree"><input type="checkbox" id="ggAgree"><span>I have read, understood and agree to the <u>Terms and Conditions</u></span></label>
+    <button class="sbtn dis" id="ggGo">Continue</button>
+  </div>
+</div>
+</div>
+
+
   <footer class="bottom" id="bottomNav">
     <div class="nav active" data-go="home"><img src="assets/nav-home.png" alt="Home" draggable="false"><span>Home</span></div>
     <div class="nav" data-go="inbox"><img src="assets/nav-inbox.png" alt="Inbox" draggable="false"><span>Inbox</span></div>

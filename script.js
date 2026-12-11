@@ -46,6 +46,7 @@ function tick(t) {
 }
 document.addEventListener('pointerdown', (e) => {
   if (!backdrop.hidden || e.button > 0 || !e.isPrimary) return;
+  if (document.getElementById('p-login').classList.contains('on')) return;
   holding = true; sx = e.clientX; sy = e.clientY;
   holdEl.style.left = sx + 'px'; holdEl.style.top = sy + 'px';
   resetRing();
@@ -89,14 +90,14 @@ input.addEventListener('input', () => {
 input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { closePanel(); const a = document.getElementById('amount'); a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); } });
 
 // ===== Navigation =====
-const PAGES = ['home', 'inbox', 'transactions', 'profile', 'qr', 'gload', 'mobile'];
+const PAGES = ['home', 'inbox', 'transactions', 'profile', 'qr', 'gload', 'mobile', 'login', 'send', 'send2', 'payonline', 'gloan', 'ggives'];
 const ICONS = {
   home: ['assets/nav-home-off.png', 'assets/nav-home.png'],
   inbox: ['assets/nav-inbox.png', 'assets/nav-inbox-on.png'],
   transactions: ['assets/nav-trans.png', 'assets/nav-trans-on.png'],
   profile: ['assets/nav-profile.png', 'assets/nav-profile-on.png']
 };
-const SUBNAV = { gload: 'home', mobile: 'home' };
+const SUBNAV = { gload: 'home', mobile: 'home', send2: 'send', payonline: 'home', gloan: 'home', ggives: 'home' };
 const bottomNav = document.getElementById('bottomNav');
 const toastEl = document.getElementById('toast');
 let toastT = 0;
@@ -110,6 +111,7 @@ function showPage(name, push) {
     n.querySelector('img').src = ICONS[g][on ? 1 : 0];
   });
   bottomNav.classList.toggle('grey', name === 'transactions' || name === 'profile');
+  bottomNav.classList.toggle('off', name === 'login');
   window.scrollTo(0, 0);
   if (push !== false && location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
 }
@@ -119,11 +121,11 @@ bottomNav.addEventListener('click', (e) => {
   showPage(g);
 });
 window.addEventListener('hashchange', () => showPage(location.hash.slice(1), false));
-showPage(location.hash.slice(1) || 'home', false);
+showPage(location.hash.slice(1) || 'login', false);
 
 
 // ===== Ripple =====
-const RIP_SEL = '.action,.cash,.help,.chip,.mail,.tx,.mi,.pbtn,.viewall,.svc,.qbtn,.qtab,.gcat,.telco,.tcard,.gcard';
+const RIP_SEL = '.action,.cash,.help,.chip,.mail,.tx,.mi,.pbtn,.viewall,.svc,.qbtn,.qtab,.gcat,.telco,.tcard,.gcard,.fpbtn,.sbtn,.glplan,.alirow';
 document.addEventListener('pointerdown', (e) => {
   if (e.button > 0 || !e.isPrimary) return;
   const t = e.target.closest(RIP_SEL); if (!t) return;
@@ -143,7 +145,7 @@ function toast(msg) {
   toastEl.textContent = msg; toastEl.classList.add('on');
   clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 1600);
 }
-document.querySelectorAll('.action').forEach(a => a.addEventListener('click', () => { const t = a.querySelector('span').textContent.trim(); if (t === 'Load') { showPage('gload'); return; } toast(t + ' \u2014 coming soon'); }));
+document.querySelectorAll('.action').forEach(a => a.addEventListener('click', () => { const t = a.querySelector('span').textContent.trim(); if (t === 'Load') { showPage('gload'); return; } if (t === 'Send') { showPage('send'); return; } toast(t + ' \u2014 coming soon'); }));
 document.querySelector('.cash').addEventListener('click', () => toast('Cash In \u2014 coming soon'));
 document.querySelector('.help').addEventListener('click', () => toast('Help Center \u2014 coming soon'));
 document.querySelectorAll('.mi').forEach(m => m.addEventListener('click', () => toast(m.querySelector('span').textContent + ' \u2014 coming soon')));
@@ -171,7 +173,7 @@ function closeSheet() { sheetBack.classList.remove('on'); setTimeout(() => { she
 document.getElementById('sheetClose').addEventListener('click', closeSheet);
 sheetBack.addEventListener('click', (e) => { if (e.target === sheetBack) closeSheet(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheetBack.hidden) closeSheet(); });
-document.querySelectorAll('.svc').forEach(s => s.addEventListener('click', () => { closeSheet(); if (s.dataset.s === 'Load') { showPage('gload'); return; } toast(s.dataset.s + ' \u2014 coming soon'); }));
+document.querySelectorAll('.svc').forEach(s => s.addEventListener('click', () => { closeSheet(); if (s.dataset.s === 'Load') { showPage('gload'); return; } if (s.dataset.s === 'Send Money') { showPage('send'); return; } toast(s.dataset.s + ' \u2014 coming soon'); }));
 
 // ===== Banner carousel (crossfade + swipe + auto) =====
 const SLIDES = [
@@ -225,7 +227,7 @@ qtabs.addEventListener('click', (e) => {
   qGen.classList.toggle('hidden', b.dataset.q !== 'gen');
   if (b.dataset.q === 'gen') drawQR();
 });
-document.getElementById('qGo').addEventListener('click', () => toast('Camera not available in this mockup'));
+document.getElementById('qGo').addEventListener('click', () => showPage('payonline'));
 function drawQR() {
   const c = document.getElementById('qCanvas'), x = c.getContext('2d');
   const N = 25, cell = c.width / N;
@@ -247,3 +249,57 @@ function drawQR() {
 document.querySelectorAll('.barback').forEach(b => b.addEventListener('click', () => showPage(b.dataset.back)));
 document.querySelectorAll('.gcat[data-goto]').forEach(t => t.addEventListener('click', () => showPage(t.dataset.goto)));
 document.querySelectorAll('.gcat[data-s],.telco[data-s],.tcard[data-s],.gcard,.pill').forEach(el => el.addEventListener('click', () => { const label = el.dataset.s || (el.querySelector('b') && el.querySelector('b').textContent) || el.textContent.trim(); toast(label + ' \u2014 coming soon'); }));
+
+// ===== Log-in screen =====
+document.getElementById('fpbtn').addEventListener('click', () => showPage('home'));
+
+// ===== Send Money =====
+function peso(n) { return '\u20b1 ' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+const sPhone = document.getElementById('sPhone'), sAmt = document.getElementById('sAmt');
+sPhone.addEventListener('input', () => { sPhone.value = sPhone.value.replace(/[^0-9]/g, '').slice(0, 10); });
+sAmt.addEventListener('input', () => { sAmt.value = sAmt.value.replace(/[^0-9.]/g, ''); });
+document.getElementById('sNext').addEventListener('click', () => {
+  const p = sPhone.value;
+  if (p.length < 10) { toast('Enter a 10-digit mobile number'); return; }
+  const amt = parseFloat(sAmt.value || '1000');
+  document.getElementById('r2name').textContent = 'JU\u2022\u2022\u2022\u2022 N. D.';
+  document.getElementById('r2num').textContent = '+63 ' + p.slice(0, 3) + ' \u2022\u2022\u2022 \u2022\u2022\u2022\u2022';
+  document.getElementById('r2amt').textContent = peso(amt);
+  document.getElementById('r2tot').textContent = peso(amt);
+  document.getElementById('r2ref').textContent = String(Date.now()).slice(-13);
+  showPage('send2');
+});
+document.getElementById('sConfirm').addEventListener('click', () => { showPage('home'); toast('Express Send \u2014 sent!'); });
+document.getElementById('poGo').addEventListener('click', () => toast('Redirecting to merchant \u2014 coming soon'));
+
+// ===== GLoan =====
+const glRange = document.getElementById('glRange'), glAmt = document.getElementById('glAmt');
+let glPlan = document.querySelector('#glPlans .glplan.on');
+function glRender() {
+  glAmt.textContent = peso(+glRange.value);
+  document.querySelectorAll('#glPlans .glplan').forEach(el => {
+    const P = +glRange.value, n = +el.dataset.n, r = +el.dataset.r / 100;
+    el.querySelector('.gmo').textContent = peso(P * (1 + r * n) / n) + '/mo';
+    el.classList.toggle('on', el === glPlan);
+  });
+}
+glRange.addEventListener('input', () => { glRender(); });
+document.querySelectorAll('#glPlans .glplan').forEach(el => el.addEventListener('click', () => { glPlan = el; glRender(); }));
+glRender();
+document.getElementById('glGo').addEventListener('click', () => toast('GLoan \u2014 coming soon'));
+
+// ===== GGives =====
+let ggPlan = document.querySelector('#ggPlans .glplan.on');
+function ggRender() {
+  const P = 30000;
+  document.querySelectorAll('#ggPlans .glplan').forEach(el => {
+    const n = +el.dataset.n, r = +el.dataset.r / 100;
+    el.querySelector('.gmo').textContent = peso(P * (1 + r * n) / n) + '/mo';
+    el.classList.toggle('on', el === ggPlan);
+  });
+}
+document.querySelectorAll('#ggPlans .glplan').forEach(el => el.addEventListener('click', () => { ggPlan = el; ggRender(); }));
+ggRender();
+const ggAgree = document.getElementById('ggAgree'), ggGo = document.getElementById('ggGo');
+ggAgree.addEventListener('change', () => ggGo.classList.toggle('dis', !ggAgree.checked));
+ggGo.addEventListener('click', () => { if (!ggAgree.checked) { toast('Agree to the terms first'); return; } toast('GGives \u2014 coming soon'); });
