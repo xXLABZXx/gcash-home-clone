@@ -207,7 +207,7 @@ html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .trow{display:grid;grid-template-columns:1fr 1fr;gap:calc(10 * var(--u));margin:calc(10 * var(--u)) calc(12 * var(--u)) 0}
 .tcard{background:#fff;border-radius:calc(12 * var(--u));padding:calc(12 * var(--u)) calc(10 * var(--u));display:flex;gap:calc(8 * var(--u));align-items:center;box-shadow:0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(20,60,140,.06)}
 .tico{width:calc(42 * var(--u));height:calc(42 * var(--u));border-radius:calc(12 * var(--u));background:#0955df;display:flex;align-items:center;justify-content:center;flex:none}
-.tico.dark{background:#0a2f66}
+.tico.dark{background:#e8f1ff}
 .tico img{width:calc(26 * var(--u));height:calc(26 * var(--u))}
 .tcard b{font-size:calc(12.5 * var(--u));color:#0b2350;font-weight:700}
 .tcard span{display:block;font-size:calc(9.5 * var(--u));color:#757575;font-weight:500;margin-top:calc(2 * var(--u))}
