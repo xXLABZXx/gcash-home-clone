@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GCash Home — UI Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+<div class="page on" id="p-home">
+  <header class="head">
+    <img class="deco" src="assets/sockL.png" alt="" draggable="false" style="left:0;top:calc(0px);width:calc(26.6 * var(--u))">
+    <img class="deco" src="assets/ball.png" alt="" draggable="false" style="left:calc(99.7 * var(--u));top:0;width:calc(49.9 * var(--u))">
+    <img class="deco" src="assets/gift.png" alt="" draggable="false" style="left:calc(178.2 * var(--u));top:calc(25.3 * var(--u));width:calc(53.2 * var(--u))">
+    <img class="deco" src="assets/blueball.png" alt="" draggable="false" style="left:calc(264.6 * var(--u));top:calc(43.9 * var(--u));width:calc(42.6 * var(--u))">
+    <img class="deco" src="assets/sockR.png" alt="" draggable="false" style="left:calc(363.1 * var(--u));top:0;width:calc(29.9 * var(--u))">
+    <div class="brandrow"><div class="brand"><img class="logo" src="assets/gcash.png" alt="GCash" draggable="false"><span>Hello!</span></div><button class="help">HELP</button></div>
+  </header>
+  <div class="topwrap">
+    <section class="balance">
+      <small>AVAILABLE BALANCE<span class="eye" id="eye" role="button" tabindex="0" aria-label="Toggle balance"><svg viewBox="0 0 24 16" fill="none" stroke="#c4dcff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 8C4 4 7.6 1.8 12 1.8S20 4 22.2 8C20 12 16.4 14.2 12 14.2S4 12 1.8 8z"/><circle cx="12" cy="8" r="2.2" fill="#c4dcff" stroke="none"/></svg></span></small>
+      <div class="amount" id="amount">₱ 203.85</div>
+      <button class="cash">+ Cash In</button>
+    </section>
+    <section class="quick" aria-label="Quick actions">
+      <div class="action"><div class="ico"><img src="assets/send.png" alt="Send" draggable="false"></div><span>Send</span></div>
+      <div class="action"><div class="ico"><img src="assets/load.png" alt="Load" draggable="false"></div><span>Load</span></div>
+      <div class="action"><div class="ico"><img src="assets/commute.png" alt="Commute" draggable="false"></div><span>Commute</span></div>
+      <div class="action"><div class="ico"><img src="assets/cards.png" alt="Cards" draggable="false"></div><span>Cards</span></div>
+      <div class="action"><div class="ico"><img src="assets/rewards.png" alt="A+ Rewards" draggable="false"></div><span>A+ Rewards</span></div>
+      <div class="action"><div class="ico"><img src="assets/glife.png" alt="GLife" draggable="false"></div><span>GLife</span></div>
+      <div class="action"><div class="ico"><img src="assets/gforest.png" alt="GForest" draggable="false"></div><span>GForest</span></div>
+      <div class="action"><div class="ico"><img src="assets/gdeals.png" alt="GDeals" draggable="false"></div><span>GDeals</span></div>
+      <div class="viewall">View All Services</div>
+    </section>
+  </div>
+  <section class="excl">
+    <h2>GCash Exclusives</h2>
+    <div class="carousel" id="carousel">
+      <img class="peek l" src="assets/peek-l.jpg" alt="" draggable="false">
+      <img class="main cf" id="cMainA" src="assets/banner.jpg" alt="Promo" draggable="false">
+      <img class="main cf" id="cMainB" src="assets/banner2.png" alt="Promo" draggable="false" style="opacity:0">
+      <img class="peek r" src="assets/peek-r.jpg" alt="" draggable="false">
+      <div class="cprog"><span class="cdot on"></span><span class="cdot"></span><span class="cdot"></span><span class="cdot"></span></div>
+    </div>
+    <h3 id="cTitle">Shake to win big prizes!</h3>
+    <p id="cSub">May chance manalo ng BYD, ₱100K &amp; more!</p>
+    <img class="tl" src="assets/text-l.jpg" alt="" draggable="false">
+    <img class="tr" src="assets/text-r.jpg" alt="" draggable="false">
+  </section>
+  <div class="strip"></div>
+</div>
+<div class="page" id="p-inbox"><div class="bar"><h1>Inbox</h1></div><div class="filter"><b>Filter</b><span class="chip" style="left:calc(90.4 * var(--u));width:calc(46.6 * var(--u))">All</span><span class="chip on" style="left:calc(147 * var(--u));width:calc(125.7 * var(--u))">Transactions</span><span class="chip" style="left:calc(282 * var(--u));width:calc(84.5 * var(--u))">Promos</span></div><div class="latest"><span>Latest</span></div><div class="mail" data-t="txn"><img src="assets/mail.png" alt="" draggable="false"><h4>Online Payment Successful!</h4><p>Your payment of P90.00 to Smart GigaLife…</p><time>Dec 07, 2026</time></div><div class="mail" data-t="txn"><img src="assets/mail.png" alt="" draggable="false"><h4>Express Send Notification</h4><p>You have sent PHP 60.00 to CH******L A. +…</p><time>Dec 06, 2026</time></div><div class="mail" data-t="txn"><img src="assets/mail.png" alt="" draggable="false"><h4>Successful Payment via QR</h4><p>You have paid P395.00 via GCash to GAD…</p><time>Dec 05, 2026</time></div><div class="mail" data-t="txn"><img src="assets/mail.png" alt="" draggable="false"><h4>Express Send Notification</h4><p>You have sent PHP 55.00 to JO***N B. +63…</p><time>Dec 05, 2026</time></div><div class="mail" data-t="txn"><img src="assets/mail.png" alt="" draggable="false"><h4>Online Payment Successful!</h4><p>Your payment of P35.00 to Smart GigaLife…</p><time>Dec 05, 2026</time></div><div class="mail" data-t="txn"><img src="assets/mail.png" alt="" draggable="false"><h4>Express Send Notification</h4><p>You have received PHP 600.00 from ER**N…</p><time>Dec 04, 2026</time></div><div class="mail" data-t="txn"><img src="assets/mail.png" alt="" draggable="false"><h4>Online Payment Successful!</h4><p>Your payment of P35.00 to Smart GigaLife…</p><time>Dec 04, 2026</time></div><div class="mail" data-t="txn"><img src="assets/mail.png" alt="" draggable="false"><h4>Express Send Notification</h4><p>You have sent PHP 30.00 to CH****E RO*E…</p><time>Dec 04, 2026</time></div><div class="mail" data-t="promo"><img src="assets/banner2.png" alt="" draggable="false"><h4>GInsure: Protect what matters</h4><p>Affordable coverage for you and your family…</p><time>Dec 03, 2026</time></div><div class="mail" data-t="promo"><img src="assets/banner3.webp" alt="" draggable="false"><h4>The all new GCash card IS HERE!</h4><p>Order your physical GCash card today…</p><time>Dec 01, 2026</time></div></div>
+</div>
+<div class="page" id="p-transactions"><div class="bar"><h1>Transaction History</h1></div><div class="asof"><span>As of Dec 9, 2026</span><img src="assets/filter.png" alt="" draggable="false"></div><div class="grp"><span>Dec 7, 2026</span></div><div class="tx"><small>8:21 AM</small><b>Online Payment - Web Pay</b><i>-90.00</i></div><div class="grp"><span>Dec 6, 2026</span></div><div class="tx"><small>10:21 PM</small><b>Send Money</b><i>-60.00</i></div><div class="grp"><span>Dec 5, 2026</span></div><div class="tx"><small>1:06 PM</small><b>Pay via Scanned QR</b><i>-395.00</i></div><div class="tx"><small>12:53 PM</small><b>Send Money</b><i>-55.00</i></div><div class="tx"><small>12:13 PM</small><b>Online Payment - Web Pay</b><i>-35.00</i></div><div class="grp"><span>Dec 4, 2026</span></div><div class="tx"><small>7:25 PM</small><b>Send Money</b><i>-30.00</i></div><div class="tx"><small>5:40 PM</small><b>Online Payment - Web Pay</b><i>-35.00</i></div><div class="tx"><small>9:12 AM</small><b>Received Money</b><i>+600.00</i></div></div>
+<div class="page" id="p-profile"><div class="phead"><div class="avatar">AG</div><div class="pname">A••••• I••• G•••••</div><div class="pnum">0963070••••</div><div class="pver"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M6.5 12.5l3.8 3.8 7.2-7.6" fill="none" stroke="#005ce5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fully Verified</div><svg class="peye" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.4-4.2 6-6.5 10-6.5s7.6 2.3 10 6.5c-2.4 4.2-6 6.5-10 6.5S4.4 16.2 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/><path d="M4 3.5l16 17"/></svg><svg class="pchev" viewBox="0 0 12 22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l8 9-8 9"/></svg><button class="pbtn o">View Benefits</button><button class="pbtn f">Security Center</button></div><div class="menu"><div class="mi"><img src="assets/pm0.png" alt="" draggable="false"><span>Profile Limits</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm1.png" alt="" draggable="false"><span>Subscription Center</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm2.png" alt="" draggable="false"><span>My Linked Accounts</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm3.png" alt="" draggable="false"><span>My QR Codes</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm4.png" alt="" draggable="false"><span>Settings</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm5.png" alt="" draggable="false"><span>GScore</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm6.png" alt="" draggable="false"><span>Terms and Conditions</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm7.png" alt="" draggable="false"><span>Privacy Notice</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm8.png" alt="" draggable="false"><span>Alipay+</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm9.png" alt="" draggable="false"><span>Voucher Pocket</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div><div class="mi"><img src="assets/pm10.png" alt="" draggable="false"><span>Promos</span><svg viewBox="0 0 13 22" fill="none" stroke="#999cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 9-9 9"/></svg></div></div></div>
+<div class="page" id="p-qr">
+<div class="bar"><h1>Pay QR</h1></div>
+<div class="qtabs" id="qtabs">
+  <button class="qtab on" data-q="scan">Scan QR</button>
+  <button class="qtab" data-q="gen">Generate QR Code</button>
+</div>
+<div class="qbody">
+  <div class="qcard" id="qScan">
+    <img src="assets/qr.png" alt="QR" draggable="false">
+    <b>Scan to pay</b>
+    <p>Point your camera at any GCash QR code</p>
+    <button class="qbtn" id="qGo">Open Camera</button>
+  </div>
+  <div class="qcard hidden" id="qGen">
+    <canvas id="qCanvas" width="240" height="240"></canvas>
+    <b>Your QR Code</b>
+    <p>Show this to receive money</p>
+    <div class="qamt" id="qAmt">₱ 0.00</div>
+  </div>
+</div>
+</div>
+  <footer class="bottom" id="bottomNav">
+    <div class="nav active" data-go="home"><img src="assets/nav-home.png" alt="Home" draggable="false"><span>Home</span></div>
+    <div class="nav" data-go="inbox"><img src="assets/nav-inbox.png" alt="Inbox" draggable="false"><span>Inbox</span></div>
+    <div class="nav qr" data-go="qr"><div class="qrround"><img src="assets/qr.png" alt="QR" draggable="false"></div><span>QR</span></div>
+    <div class="nav" data-go="transactions"><img src="assets/nav-trans.png" alt="Transactions" draggable="false"><span>Transactions</span></div>
+    <div class="nav" data-go="profile"><img src="assets/nav-profile.png" alt="Profile" draggable="false"><span>Profile</span></div>
+  </footer>
+  <div class="toast" id="toast">QR scanner coming soon</div>
+</main>
+<div class="hold" id="hold" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="29"/><circle class="ring" id="holdRing" cx="32" cy="32" r="26" /></svg></div>
+<div class="edit-backdrop" id="editBackdrop" hidden>
+  <section class="edit-panel" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <header class="edit-head"><div class="edit-title"><img class="edit-logo" src="assets/gcash.png" alt="GCash" draggable="false"><h2 id="editTitle">GCash Edit.</h2></div><button class="edit-x" id="editClose" aria-label="Close">&times;</button></header>
+    <label class="edit-label" for="balanceInput">Pesos Balance</label>
+    <input class="edit-input" id="balanceInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter Your Balance">
+  </section>
+</div>
+<div class="sheet-backdrop" id="sheetBack" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-label="All services">
+    <div class="shead"><b>All Services</b><button class="edit-x" id="sheetClose" aria-label="Close">&times;</button></div>
+    <div class="sgrid" id="sgrid">
+      <div class="svc" data-s="Send"><img src="assets/send.png" alt=""><span>Send</span></div>
+      <div class="svc" data-s="Request Money"><img src="assets/svc-sendany.webp" alt=""><span>Request Money</span></div>
+      <div class="svc" data-s="Bank Transfer"><img src="assets/svc-bank.webp" alt=""><span>Bank Transfer</span></div>
+      <div class="svc" data-s="Pay Bills"><img src="assets/svc-bills.webp" alt=""><span>Pay Bills</span></div>
+      <div class="svc" data-s="Load"><img src="assets/load.png" alt=""><span>Load</span></div>
+      <div class="svc" data-s="Commute"><img src="assets/commute.png" alt=""><span>Commute</span></div>
+      <div class="svc" data-s="Cards"><img src="assets/cards.png" alt=""><span>Cards</span></div>
+      <div class="svc" data-s="Borrow"><img src="assets/svc-borrow.png" alt=""><span>Borrow</span></div>
+      <div class="svc" data-s="GInsure"><img src="assets/svc-insure.webp" alt=""><span>GInsure</span></div>
+      <div class="svc" data-s="A+ Rewards"><img src="assets/rewards.png" alt=""><span>A+ Rewards</span></div>
+      <div class="svc" data-s="GLife"><img src="assets/glife.png" alt=""><span>GLife</span></div>
+      <div class="svc" data-s="GForest"><img src="assets/gforest.png" alt=""><span>GForest</span></div>
+      <div class="svc" data-s="GDeals"><img src="assets/gdeals.png" alt=""><span>GDeals</span></div>
+      <div class="svc" data-s="GCredit"><img src="assets/svc-sendmoney.png" alt=""><span>GCredit</span></div>
+      <div class="svc" data-s="GGives"><img src="assets/svc-dashbank.png" alt=""><span>GGives</span></div>
+      <div class="svc" data-s="Pay QR"><img src="assets/qr.png" alt=""><span>Pay QR</span></div>
+    </div>
+  </section>
+</div>
+<script src="script.js" defer></script>
+</body>
+</html>
